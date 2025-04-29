@@ -4,12 +4,87 @@ import numpy as np
 #  Initialize random centers means for k
 
 def ClusterK():
-    k   = np.random.normal(loc=3.0, scale=3.5, size = 6)
+    k   = np.random.normal(loc=3.0, scale=3.5, size = 8)
     k1 = np.matrix( [ k[0],k[1] ])
     k2 = np.matrix( [ k[2],k[3] ])
     k3 = np.matrix( [ k[4],k[5] ])
+    k4 = np.matrix( [ k[6],k[7] ])
 
-    return k1,k2,k3
+    return k1,k2,k3,k4
+
+def Estep(mu1, mu2, mu3, mu4, k, o):
+    
+
+
+
+    if k == 2:
+
+        col1 = np.exp((1/2 *  o  )**2   *  np.sum(np.square(A - mu1) , axis=1))
+        col2 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu2) , axis=1))
+
+        e1   =  col1/(col1+col2)
+        e2   =  col2/(col1+col2)
+
+        sum = e1 + e2
+
+        return sum
+    
+    elif k == 3:
+
+        col1 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu1) , axis=1))
+        col2 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu2) , axis=1))
+        col3 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu3) , axis=1))
+        
+
+        e1   =  col1/(col1+col2+col3)
+        e2   =  col2/(col1+col2+col3)
+        e3   =  col3/(col1+col2+col3)
+
+
+        sum = e1 + e2 + e3
+
+        return sum
+    
+    elif k == 4:
+
+        col1 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu1) , axis=1))
+        col2 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu2) , axis=1))
+        col3 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu3) , axis=1))
+        col4 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu4) , axis=1))
+
+        e1   =  col1/(col1+col2+col3+col4)
+        e2   =  col2/(col1+col2+col3+col4)
+        e3   =  col3/(col1+col2+col3+col4)
+        e4   =  col4/(col1+col2+col3+col4)
+
+        sum = e1 + e2 + e3 + e4
+
+        return sum
+    
+
+
+def Test():
+    
+    for k in range(2,5):
+       mu1, mu2, mu3,  mu4 = ClusterK()
+       o = .5
+       while o <= 2:
+            sum = Estep(mu1, mu2, mu3, mu4, k, o)
+
+            print(sum)
+
+
+            o =  3
+
+
+   
+    
+
+
+
+
+
+
 
 
 # Load the data:
@@ -21,18 +96,7 @@ X = pr3['X']
 # Convert the whole dataset to a Numpy matrix:
 A = np.array(pr3)
 
-mu1, mu2, mu3  = ClusterK()
-
-A - mu1
-A - mu2
-A - mu3
-
-print(mu1)
-print(mu2)
-print(mu3)
-
-print(X)
-print(A)
+Test()
 
 
 
