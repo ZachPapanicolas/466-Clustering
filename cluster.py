@@ -15,6 +15,7 @@ def ClusterK():
 
     return k1,k2,k3,k4
 
+# Estep and Mstep in one
 def Estep(mu1, mu2, mu3, mu4, k, o):
     
 
