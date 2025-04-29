@@ -18,6 +18,9 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
 
 
     if k == 2:
+        mu3 = 0
+        mu4 = 0
+
 
         col1 = np.exp((1/2 *  o  )**2   *  np.sum(np.square(A - mu1) , axis=1))
         col2 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu2) , axis=1))
@@ -25,11 +28,14 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
         e1   =  col1/(col1+col2)
         e2   =  col2/(col1+col2)
 
-        sum = e1 + e2
+        mu1 = (e1.T * A) / np.sum(e1, axis = 0)
+        mu2 = (e2.T * A) / np.sum(e2, axis = 0)
 
-        return sum
+        return mu1 , mu2 , mu3 , mu4
     
     elif k == 3:
+       
+        mu4 = 0
 
         col1 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu1) , axis=1))
         col2 = np.exp((1/2 *  o  )**2  *  np.sum(np.square(A - mu2) , axis=1))
@@ -41,9 +47,11 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
         e3   =  col3/(col1+col2+col3)
 
 
-        sum = e1 + e2 + e3
+        mu1 = (e1.T * A) / np.sum(e1, axis = 0)
+        mu2 = (e2.T * A) / np.sum(e2, axis = 0)
+        mu3 = (e3.T * A) / np.sum(e3, axis = 0)
 
-        return sum
+        return mu1, mu2, mu3, mu4
     
     elif k == 4:
 
@@ -57,25 +65,35 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
         e3   =  col3/(col1+col2+col3+col4)
         e4   =  col4/(col1+col2+col3+col4)
 
-        sum = e1 + e2 + e3 + e4
+        mu1 = (e1.T * A) / np.sum(e1, axis = 0)
+        mu2 = (e2.T * A) / np.sum(e2, axis = 0)
+        mu3 = (e3.T * A) / np.sum(e3, axis = 0)
+        mu4 = (e4.T * A) / np.sum(e4, axis = 0)
 
-        return sum
-    
+        return mu1, mu2, mu3, mu4
+
+
 
 
 def Test():
     
     for k in range(2,5):
-       mu1, mu2, mu3,  mu4 = ClusterK()
+       print("Here is K = ", k )
        o = .5
        while o <= 2:
-            sum = Estep(mu1, mu2, mu3, mu4, k, o)
+            mu1, mu2, mu3,  mu4 = ClusterK()
+            
+            for j in range (1,5):
+                mu1,mu2,mu3,mu4 =   Estep(mu1, mu2, mu3, mu4, k, o)
+                print(mu1,mu2)
+        
+            o =  o * 2
+            
 
-            print(sum)
+            
 
 
-            o =  3
-
+           
 
    
     
