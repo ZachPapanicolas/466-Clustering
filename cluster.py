@@ -31,7 +31,6 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
         e1   =  col1/(col1+col2)
         e2   =  col2/(col1+col2)
 
-     
 
         mu1 = (e1.T * A) / np.sum(e1, axis = 0)
         mu2 = (e2.T * A) / np.sum(e2, axis = 0)
@@ -50,10 +49,6 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
         e1   =  col1/(col1+col2+col3)
         e2   =  col2/(col1+col2+col3)
         e3   =  col3/(col1+col2+col3)
-
-
-
-
 
 
         mu1 = (e1.T * A) / np.sum(e1, axis = 0)
@@ -76,10 +71,6 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
 
 
 
-
-
-
-
         mu1 = (e1.T * A) / np.sum(e1, axis = 0)
         mu2 = (e2.T * A) / np.sum(e2, axis = 0)
         mu3 = (e3.T * A) / np.sum(e3, axis = 0)
@@ -95,12 +86,13 @@ def Test():
     for k in range(2,5):
        o = .5
        while o <= 2:
+           
             mu1, mu2, mu3,  mu4 = ClusterK()
             print( "k = " , k , " Standard Deviation = ", o )
             for j in range (1,5):
-                mu1,mu2,mu3,mu4 =   Estep(mu1, mu2, mu3, mu4, k, o)
+                mu1,mu2,mu3,mu4=  Estep(mu1, mu2, mu3, mu4, k, o)
                 print(mu1,mu2,mu3,mu4)
-
+                
             o =  o * 2
             
 
@@ -116,8 +108,19 @@ A = np.array(pr3)
 
 Test()
 
-from sklearn.metrics import davies_bouldin_score
-X = [[0, 1], [1, 1], [3, 4]]
-labels = [0, .2,1]
-print( davies_bouldin_score(X, labels) )
+kmModel = sklearn.cluster.KMeans(n_clusters=2).fit(A)
 
+# Use the data and the assignments to get & print the DB score:
+
+print("The Davies bouldin score for cluster k = 2 is  " ,sklearn.metrics.davies_bouldin_score(A, kmModel.labels_))
+
+kmModel = sklearn.cluster.KMeans(n_clusters=3).fit(A)
+print("The Davies bouldin score for cluster k = 3 is  " ,sklearn.metrics.davies_bouldin_score(A, kmModel.labels_))
+# Use the data and the assignments to get & print the DB score:
+
+
+kmModel = sklearn.cluster.KMeans(n_clusters=4).fit(A)
+
+ 
+# Use the data and the assignments to get & print the DB score:
+print("The Davies bouldin score for cluster k = 4 is  " ,sklearn.metrics.davies_bouldin_score(A, kmModel.labels_))
