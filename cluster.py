@@ -81,7 +81,7 @@ def Estep(mu1, mu2, mu3, mu4, k, o):
 
 
 
-
+# Run it through the K then into the standard deviation o and finally multiple run of clustering at that deviation.
 def Test():
     
     for k in range(2,5):
